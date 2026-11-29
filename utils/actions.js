@@ -207,17 +207,17 @@ module.exports = {
 			if (efn) uEmbed = efn(uEmbed, u.locale || db.config.locale);
 			if (u && u.id !== "0") u.send(uEmbed).catch(() => {});
 		}
-		if (!sendOps.follow || !db.config.auto_subscribe) return;
-		let followers = await dbQueryAll("User", { subscribed: {$elemMatch: { id: suggestion.suggestionId, guild: suggestion.id } } });
-		title.string += "_FOLLOW";
-		for await (let fid of followers) {
-			if (fid.id === suggestion.suggester || !fid.notify) continue;
-			let f = await fetchUser(fid.id, client);
-			if (fid.subscribed.find(s => s.id === suggestion.suggestionId && s.guild === suggestion.id).auto && !fid.auto_subscribe) continue;
-			let fEmbed = dmEmbed(fid.locale || db.config.locale, client, suggestion, color, title, attachment, suggestions, reason);
-			if (efn) fEmbed = efn(fEmbed, fid.locale || db.config.locale);
-			if (f && f.id !== "0") f.send(fEmbed).catch(() => {});
-		}
+		// if (!sendOps.follow || !db.config.auto_subscribe) return;
+		// let followers = await dbQueryAll("User", { subscribed: {$elemMatch: { id: suggestion.suggestionId, guild: suggestion.id } } });
+		// title.string += "_FOLLOW";
+		// for await (let fid of followers) {
+		// 	if (fid.id === suggestion.suggester || !fid.notify) continue;
+		// 	let f = await fetchUser(fid.id, client);
+		// 	if (fid.subscribed.find(s => s.id === suggestion.suggestionId && s.guild === suggestion.id).auto && !fid.auto_subscribe) continue;
+		// 	let fEmbed = dmEmbed(fid.locale || db.config.locale, client, suggestion, color, title, attachment, suggestions, reason);
+		// 	if (efn) fEmbed = efn(fEmbed, fid.locale || db.config.locale);
+		// 	if (f && f.id !== "0") f.send(fEmbed).catch(() => {});
+		// }
 	},
 	cleanCommand: async function(message, response, db, nc) {
 		if (!message.guild) return;

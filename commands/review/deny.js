@@ -91,8 +91,7 @@ module.exports = {
 			await message.channel.send(replyEmbed).then(sent => cleanCommand(message, sent, qServerDB));
 		}
 
-		await notifyFollowers(client, qServerDB, qSuggestionDB, "red", { string: "DENIED_DM_TITLE", guild: message.guild.name }, qSuggestionDB.attachment, null,reason ? { header: "REASON_GIVEN", reason: reason } : null);
-
+		await notifyFollowers(client, qServerDB, qSuggestionDB, "red", { string: "DENIED_DM_TITLE" }, qSuggestionDB.attachment, null,reason ? { header: "REASON_GIVEN", reason: reason } : null);
 		if (qServerDB.config.channels.denied) {
 			let deniedEmbed = new Discord.MessageEmbed()
 				.setTitle(string(guildLocale, "SUGGESTION_DENIED_TITLE"))

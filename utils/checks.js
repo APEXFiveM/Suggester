@@ -82,7 +82,7 @@ module.exports = {
 		if (missing.length > 0) {
 			return (new Discord.MessageEmbed()
 				.setDescription(string(locale, "MISSING_CONFIG_HEADER", { prefix: db.config.prefix }))
-				.addField(string(locale, "MISSING_ELEMENTS_HEADER"), `<:${emoji.x}> ${missing.join(`\n<:${emoji.x}> `)}`)
+				.addField(string(locale, "MISSING_ELEMENTS_HEADER"), `❌ ${missing.join(`\n❌ `)}`)
 				.setColor(client.colors.red));
 		}
 		return null;

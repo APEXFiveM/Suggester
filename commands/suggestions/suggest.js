@@ -107,13 +107,13 @@ module.exports = {
 			if (!qSuggestionDB) return message.channel.send(string(locale, "ERROR", {}, "error"));
 
 			let replyEmbed = new Discord.MessageEmbed()
-				.setAuthor(string(locale, "SUGGESTION_FROM_TITLE", { user: message.author.username }), message.author.displayAvatarURL({dynamic: true, format: "png"}))
-				.setDescription(suggestion)
-				.setFooter(string(locale, "SUGGESTION_FOOTER", { id: id.toString() }))
-				.setTimestamp()
+				// .setAuthor(string(locale, "SUGGESTION_FROM_TITLE", { user: message.author.username }), message.author.displayAvatarURL({dynamic: true, format: "png"}))
+				.setDescription(`<@${message.author.id}> ${string(locale, "SUGGESTION_SUBMITTED_STAFF_REVIEW_SUCCESS")}`)
+				// .setFooter(string(locale, "SUGGESTION_FOOTER", { id: id.toString() }))
+				// .setTimestamp()
 				.setColor(client.colors.default)
-				.setImage(attachment);
-			message.channel.send(string(locale, "SUGGESTION_SUBMITTED_STAFF_REVIEW_SUCCESS"), replyEmbed).then(sent => cleanCommand(message, sent, qServerDB, noCommand));
+				// .setImage(attachment);
+			message.channel.send(replyEmbed).then(sent => cleanCommand(message, sent, qServerDB, noCommand));
 
 			let embedReview = reviewEmbed(guildLocale, qSuggestionDB, message.author, "yellow");
 			embedReview.addField(string(guildLocale, "APPROVE_DENY_HEADER"), string(guildLocale, "REVIEW_COMMAND_INFO_NEW", { approve: emoji.check, deny: emoji.x, channel: `<#${qServerDB.config.channels.suggestions}>` }));

@@ -23,10 +23,10 @@ module.exports = {
 		if (prefix_with) {
 			switch (prefix_with) {
 			case "success":
-				newString = `<:${emoji.check}> ${newString}`;
+				newString = `✅ ${newString}`;
 				break;
 			case "error":
-				newString = `<:${emoji.x}> ${newString}`;
+				newString = `❌ ${newString}`;
 				break;
 			default:
 				newString = `${prefix_with} ${newString}`;
@@ -767,7 +767,7 @@ module.exports = {
 			}
 		},
 		"SUGGESTION_SUBMITTED_STAFF_REVIEW_SUCCESS": {
-			string: "Your suggestion has been submitted to the server staff for review!",
+			string: "Your suggestion has been sent for review.",
 			context: "Success message when a suggestion is sent for staff review"
 		},
 		"SUGGESTION_REVIEW_EMBED_TITLE": {
@@ -2441,7 +2441,7 @@ module.exports = {
 			}
 		},
 		"DENIED_DM_TITLE": {
-			string: "Your suggestion was denied in **{{server}}**!",
+			string: "Suggestion Denied",
 			context: "Title for the DM notification of a suggestion being denied",
 			replaced: {
 				server: {
