@@ -18,7 +18,7 @@ module.exports = {
 		if ((
 			await confirmation(
 				message,
-				string(locale, "AUTOSETUP_WARNING", { check: `<:${emoji.check}>`, x: `<:${emoji.x}>`}),
+				string(locale, "AUTOSETUP_WARNING", { check: emoji.check, x: emoji.x}),
 				{
 					denyMessage: string(locale, "SETUP_CANCELLED", {}, "error"),
 					confirmMessage: string(locale, "PROCESSING"),

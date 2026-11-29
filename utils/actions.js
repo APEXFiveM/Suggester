@@ -49,34 +49,50 @@ module.exports = {
 	confirmation: async function (message, confirmationMessage = {}, options = {}) {
 		const yesReaction = emoji.check;
 		const noReaction = emoji.x;
-		const yesId = yesReaction.match(/[a-zA-Z0-9-_]+:([0-9]+)/)[1];
-		const noId = noReaction.match(/[a-zA-Z0-9-_]+:([0-9]+)/)[1];
 
-		const filter = ({emoji: {id}}, {id: uid}) => (id === yesId || id === noId) && uid === message.author.id;
+		const filter = (reaction, user) =>
+			(reaction.emoji.name === yesReaction || reaction.emoji.name === noReaction) &&
+			user.id === message.author.id;
 
 		const msg = await message.channel.send(confirmationMessage);
 
 		await msg.react(yesReaction);
 		await msg.react(noReaction);
 
-		const e = (await msg.awaitReactions(filter, {max: 1, time: options && options.time || 300000})).first();
+		const collected = await msg.awaitReactions(filter, {
+			max: 1,
+			time: options.time || 300000
+		});
 
-		if (options && options.deleteAfterReaction) msg.delete();
-		else if (!options && options.keepReactions && message.channel.type !== "dm") msg.reactions.removeAll();
+		const reaction = collected.first();
 
-		if (e && e.emoji && e.emoji.id === yesId) {
-			if (options && options.confirmMessage && !options.deleteAfterReaction) await msg.edit(options && options.confirmMessage instanceof Discord.MessageEmbed ? {
-				embed: options && options.confirmMessage,
-				content: null
-			} : {embed: null, content: options && options.confirmMessage});
-			return true;
-		} else {
-			if (options && options.denyMessage && !options.deleteAfterReaction) await msg.edit(options && options.denyMessage instanceof Discord.MessageEmbed ? {
-				embed: options && options.denyMessage,
-				content: null
-			} : {embed: null, content: options && options.denyMessage});
-			return false;
+		if (options.deleteAfterReaction) {
+			await msg.delete().catch(() => {});
+		} else if (options.keepReactions === false && message.channel.type !== "dm") {
+			await msg.reactions.removeAll().catch(() => {});
 		}
+
+		if (reaction && reaction.emoji.name === yesReaction) {
+			if (options.confirmMessage && !options.deleteAfterReaction) {
+				await msg.edit(
+					options.confirmMessage instanceof Discord.MessageEmbed
+						? { embed: options.confirmMessage, content: null }
+						: { embed: null, content: options.confirmMessage }
+				);
+			}
+
+			return true;
+		}
+
+		if (options.denyMessage && !options.deleteAfterReaction) {
+			await msg.edit(
+				options.denyMessage instanceof Discord.MessageEmbed
+					? { embed: options.denyMessage, content: null }
+					: { embed: null, content: options.denyMessage }
+			);
+		}
+
+		return false;
 	},
 	/**
 	 * Paginate a message

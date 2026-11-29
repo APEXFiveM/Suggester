@@ -116,7 +116,7 @@ module.exports = async function (interaction, client) {
 		respond(`${string(locale, "SUGGESTION_SUBMITTED_STAFF_REVIEW_SUCCESS", {}, "success")}\n> ${string(locale, "ANON_SUGGESTION_DISCLAIMER_SUBMIT")}`);
 
 		let embedReview = reviewEmbed(guildLocale, qSuggestionDB, user, "yellow");
-		embedReview.addField(string(guildLocale, "APPROVE_DENY_HEADER"), string(guildLocale, "REVIEW_COMMAND_INFO_NEW", { approve: `<:${emoji.check}>`, deny: `<:${emoji.x}>`, channel: `<#${qServerDB.config.channels.suggestions}>` }));
+		embedReview.addField(string(guildLocale, "APPROVE_DENY_HEADER"), string(guildLocale, "REVIEW_COMMAND_INFO_NEW", { approve: emoji.check, deny: emoji.x, channel: `<#${qServerDB.config.channels.suggestions}>` }));
 
 		let reviewMessage = await client.channels.cache.get(qServerDB.config.channels.staff).send(qServerDB.config.ping_role ? (qServerDB.config.ping_role === guild.id ? "@everyone" : `<@&${qServerDB.config.ping_role}>`) : "", { embed: embedReview, disableMentions: "none" });
 		client.reactInProgress = true;

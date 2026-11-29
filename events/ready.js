@@ -15,13 +15,7 @@ module.exports = async (Discord, client) => {
 		callback();
 	}
 
-	const team = await client.fetchTeam()
-		.catch(() => console.log(chalk`{red [{bold ERROR}] Error fetching team members.}`));
-
-	for (const admin of team) {
-		client.admins.add(admin.id);
-		console.log(chalk`{blue [{bold INFO}] Found {bold ${admin.username}}}`);
-	}
+	console.log(chalk`{green [{bold INFO}] Developer configuration loaded.}`);
 
 	coreLog(`🆗 Logged in with ${client.guilds.cache.size} servers! (Shard: ${client.shard.ids[0]})`, client);
 	console.log(chalk`{green [{bold INFO}] Logged in as {bold ${client.user.username}}! (Release: {bold ${release}, Shard: ${client.shard.ids[0]})}}`);
@@ -72,7 +66,7 @@ module.exports = async (Discord, client) => {
 		blapi.manualPost(totalGuildCount, client.user.id, lists, null, guildCounts.length, guildCounts);
 	}
 
-	if (client.user.id === "564426594144354315" && client.shard.ids[0] === client.shard.count-1 && process.env.NODE_ENV === "production" && lists) {
+	if (client.user.id === "803020625379196949" && client.shard.ids[0] === client.shard.count-1 && process.env.NODE_ENV === "production" && lists) {
 		await post();
 		client.setInterval(async function() {
 			await post();

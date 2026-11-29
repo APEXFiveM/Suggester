@@ -54,7 +54,7 @@ module.exports = {
 		let statusInput = args[1];
 		let shifted = false;
 		if (!status(args[1])[0]) {
-			let m = await message.channel.send(`${string(locale, "NONE_OR_INVALID_STATUS_ERROR", { x: `<:${emoji.x}>`, list: `<:simplemented:822458050161147914> ${string(locale, "STATUS_IMPLEMENTED")}\n<:sprogress:822458050374795295> ${string(locale, "STATUS_PROGRESS")}\n<:sconsider:822458050111340544> ${string(locale, "STATUS_CONSIDERATION")}\n<:sdefault:842488332562071612> ${string(locale, "STATUS_DEFAULT")}\n<:sno:822458049801355315> ${string(locale, "STATUS_NO")}` })}`);
+			let m = await message.channel.send(`${string(locale, "NONE_OR_INVALID_STATUS_ERROR", { x: emoji.x, list: `<:simplemented:822458050161147914> ${string(locale, "STATUS_IMPLEMENTED")}\n<:sprogress:822458050374795295> ${string(locale, "STATUS_PROGRESS")}\n<:sconsider:822458050111340544> ${string(locale, "STATUS_CONSIDERATION")}\n<:sdefault:842488332562071612> ${string(locale, "STATUS_DEFAULT")}\n<:sno:822458049801355315> ${string(locale, "STATUS_NO")}` })}`);
 			let emotes = [["simplementednum:822458050161147914", "implemented"], ["sworkingnum:822458050374795295", "working"], ["sconsidernum:822458050111340544", "consider"], ["sdefaultnum2:842488332562071612", "default"], ["snonum:822458049801355315", "no"], [emoji.x, "cancel"]];
 			const filter = ({ emoji }, { id }) => emotes.find(em => em[0] === `${emoji.name}:${emoji.id}`) && id === message.author.id;
 

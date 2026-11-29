@@ -6,6 +6,15 @@ const { prefix, support_invite } = require("../../config.json");
 const { slash_url } = require("./invite");
 const { string } = require("../../utils/strings");
 const { pages } = require("../../utils/actions");
+const path = require("path");
+
+function getModuleInfo(moduleName) {
+    const modulePath = path.isAbsolute(moduleName)
+        ? moduleName
+        : path.resolve(__dirname, "..", moduleName);
+
+    return require(path.join(modulePath, "module"));
+}
 
 module.exports = {
 	controls: {
@@ -34,13 +43,17 @@ module.exports = {
 
 		if (!args[0]) {
 			let embeds = [];
-			for await (let module of new Set(client.commands.map(c => c.controls.module).sort((a, b) => (require(`../${a}/module`)).position - (require(`../${b}/module`)).position))) {
+			for (const module of new Set(
+				client.commands
+					.map(c => c.controls.module)
+					.sort((a, b) => getModuleInfo(a).position - getModuleInfo(b).position)
+			)) {
 				let moduleCommands = client.commands.filter(c => c.controls.module === module && c.controls.permission >= permission && !c.controls.hidden);
 				if (moduleCommands.size > 0) embeds.push(new Discord.MessageEmbed()
 					.setAuthor(`${string(locale, "HELP_AUTHOR", { name: client.user.username })} • ${string(locale, "PAGINATION_PAGE_COUNT")}`, client.user.displayAvatarURL({ format: "png", dynamic: true }))
-					.setTitle(string(locale, "HELP_MODULE_TITLE", { module: string(locale, `MODULE_NAME:${(require(`../${module}/module`)).name.toUpperCase()}`) || (require(`../${module}/module`)).name }))
+					.setTitle(string(locale, "HELP_MODULE_TITLE", { module: string(locale, `MODULE_NAME:${getModuleInfo(module).name.toUpperCase()}`) || getModuleInfo(module).name }))
 					.setColor(client.colors.default)
-					.setDescription((string(locale, `MODULE_DESC:${(require(`../${module}/module`)).name.toUpperCase()}`) || (require(`../${module}/module`)).description) + "\n\n" + moduleCommands.map(c => `\`${serverPrefix}${string(locale, `COMMAND_USAGE:${c.controls.name.toUpperCase()}`) || c.controls.usage}\` - ${string(locale, `COMMAND_DESC:${c.controls.name.toUpperCase()}`) || c.controls.description}`).join("\n"))
+					.setDescription((string(locale, `MODULE_DESC:${getModuleInfo(module).name.toUpperCase()}`) || getModuleInfo(module).description) + "\n\n" + moduleCommands.map(c => `\`${serverPrefix}${string(locale, `COMMAND_USAGE:${c.controls.name.toUpperCase()}`) || c.controls.usage}\` - ${string(locale, `COMMAND_DESC:${c.controls.name.toUpperCase()}`) || c.controls.description}`).join("\n"))
 					.addField(string(locale, "HELP_ADDITIONAL_INFO"), string(locale, "HELP_UNDERSTANDING", { prefix: serverPrefix }))
 					.addField(string(locale, "HELP_USEFUL_LINKS"), string(locale, "HELP_USEFUL_LINKS_DESC_NEW", { support_invite, bot_invite: slash_url.replace("[ID]", client.user.id) })));
 			}
@@ -58,9 +71,9 @@ module.exports = {
 				let moduleCommands = client.commands.filter(c => c.controls.module === module && c.controls.permission >= permission);
 				if (moduleCommands.size > 0) return message.channel.send(new Discord.MessageEmbed()
 					.setAuthor(`${string(locale, "HELP_AUTHOR", { name: client.user.username })}`, client.user.displayAvatarURL({ format: "png", dynamic: true }))
-					.setTitle(string(locale, "HELP_MODULE_TITLE", { module: string(locale, `MODULE_NAME:${(require(`../${module}/module`)).name.toUpperCase()}`) || (require(`../${module}/module`)).name }))
+					.setTitle(string(locale, "HELP_MODULE_TITLE", { module: string(locale, `MODULE_NAME:${getModuleInfo(module).name.toUpperCase()}`) || getModuleInfo(module).name }))
 					.setColor(client.colors.default)
-					.setDescription((string(locale, `MODULE_DESC:${(require(`../${module}/module`)).name.toUpperCase()}`) || (require(`../${module}/module`)).description) + "\n\n" + moduleCommands.map(c => `\`${serverPrefix}${string(locale, `COMMAND_USAGE:${c.controls.name.toUpperCase()}`) || c.controls.usage}\` - ${string(locale, `COMMAND_DESC:${c.controls.name.toUpperCase()}`) || c.controls.description}`).join("\n"))
+					.setDescription((string(locale, `MODULE_DESC:${getModuleInfo(module).name.toUpperCase()}`) || getModuleInfo(module).description) + "\n\n" + moduleCommands.map(c => `\`${serverPrefix}${string(locale, `COMMAND_USAGE:${c.controls.name.toUpperCase()}`) || c.controls.usage}\` - ${string(locale, `COMMAND_DESC:${c.controls.name.toUpperCase()}`) || c.controls.description}`).join("\n"))
 					.addField(string(locale, "HELP_ADDITIONAL_INFO"), string(locale, "HELP_UNDERSTANDING", { prefix: serverPrefix }))
 					.addField(string(locale, "HELP_USEFUL_LINKS"), string(locale, "HELP_USEFUL_LINKS_DESC_NEW", { support_invite, bot_invite: slash_url.replace("[ID]", client.user.id) })));
 			}

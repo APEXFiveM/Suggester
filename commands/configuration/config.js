@@ -193,7 +193,7 @@ module.exports = {
 						if ((
 							await confirmation(
 								message,
-								string(locale, "EVERYONE_PERMISSION_WARNING", { check: `<:${emoji.check}>`, x: `<:${emoji.x}>`}),
+								string(locale, "EVERYONE_PERMISSION_WARNING", { check: emoji.check, x: emoji.x}),
 								{
 									deleteAfterReaction: true
 								}
@@ -235,8 +235,8 @@ module.exports = {
 							await confirmation(
 								message,
 								string(locale, "EVERYONE_PERMISSION_WARNING", {
-									check: `<:${emoji.check}>`,
-									x: `<:${emoji.x}>`
+									check: emoji.check,
+									x: emoji.x
 								}),
 								{
 									deleteAfterReaction: true
@@ -1285,7 +1285,7 @@ module.exports = {
 						if ((
 							await confirmation(
 								message,
-								string(locale, "DISABLE_INCHANNEL_WARNING", { check: `<:${emoji.check}>`, x: `<:${emoji.x}>`}),
+								string(locale, "DISABLE_INCHANNEL_WARNING", { check: emoji.check, x: emoji.x}),
 								{
 									deleteAfterReaction: true
 								}
@@ -1325,7 +1325,7 @@ module.exports = {
 								if ((
 									await confirmation(
 										message,
-										string(locale, "DISABLE_INCHANNEL_WARNING", { check: `<:${emoji.check}>`, x: `<:${emoji.x}>`}),
+										string(locale, "DISABLE_INCHANNEL_WARNING", { check: emoji.check, x: emoji.x}),
 										{
 											deleteAfterReaction: true
 										}

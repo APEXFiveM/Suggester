@@ -73,7 +73,7 @@ module.exports = {
 		let permission = await checkPermissions(message.member, client);
 		let cEmbed = new Discord.MessageEmbed()
 			.setTitle(string(locale, "IMPORT_TITLE"))
-			.setDescription(string(locale, "IMPORT_DESC", { support_invite: `https://discord.gg/${support_invite}`, check: `<:${emoji.check}>`, x: `<:${emoji.x}>`, bots: botArr.join("\n") }))
+			.setDescription(string(locale, "IMPORT_DESC", { support_invite: `https://discord.gg/${support_invite}`, check: emoji.check, x: emoji.x, bots: botArr.join("\n") }))
 			.setColor(client.colors.default);
 		let num = 30;
 		if ((permission <= 1 || qServerDB.flags.includes("NO_IMPORT_LIMIT") || qServerDB.flags.includes("LARGE")) && args[0]) {

@@ -63,7 +63,7 @@ module.exports = {
 						if ((
 							await confirmation(
 								message,
-								string(locale, "EVERYONE_PERMISSION_WARNING", { check: `<:${emoji.check}>`, x: `<:${emoji.x}>`}),
+								string(locale, "EVERYONE_PERMISSION_WARNING", { check: emoji.check, x: emoji.x}),
 								{
 									deleteAfterReaction: true
 								}
@@ -89,7 +89,7 @@ module.exports = {
 						if ((
 							await confirmation(
 								message,
-								string(locale, "EVERYONE_PERMISSION_WARNING", { check: `<:${emoji.check}>`, x: `<:${emoji.x}>`}),
+								string(locale, "EVERYONE_PERMISSION_WARNING", { check: emoji.check, x: emoji.x}),
 								{
 									deleteAfterReaction: true
 								}
@@ -143,28 +143,78 @@ module.exports = {
 				break;
 			}
 			case 3: {
-				//Suggestion channel
-				let suggestionChannelEmbed = setupEmbed(string(locale, "CONFIG_NAME:SUGGESTIONS"), string(locale, "SETUP_SUGGESTIONS_CHANNEL_DESC"), string(locale, "SETUP_CHANNELS_INPUT"), "https://suggester.js.org/#/config/suggestions", 4);
+				// Suggestion channel
+				let suggestionChannelEmbed = setupEmbed(
+					string(locale, "CONFIG_NAME:SUGGESTIONS"),
+					string(locale, "SETUP_SUGGESTION_CHANNEL_DESC"),
+					string(locale, "SETUP_CHANNELS_INPUT"),
+					"https://suggester.js.org/#/config/suggestions",
+					4
+				);
+
 				await message.channel.send(suggestionChannelEmbed);
+
 				let returnCollect = await awaitMessage(message);
-				if (returnCollect.content) {
-					let { content } = await message.channel.send((await handleChannelInput(locale, returnCollect.content, message.guild, "suggestions", "suggestions", "CFG_SUGGESTIONS_SET_SUCCESS")));
-					if (!content.startsWith(`<:${emoji.check}>`)) return setup(3);
-					return setup(4);
-				} else return;
-			}
-			case 4:
-				//Review channel (if mode is review)
+
+				if (returnCollect && returnCollect.content) {
+					let response = await handleChannelInput(
+						locale,
+						returnCollect.content,
+						message.guild,
+						"suggestions",
+						"suggestions",
+						"CFG_SUGGESTIONS_SET_SUCCESS"
+					);
+
+					await message.channel.send(response);
+
+					if (response.includes("Successfully")) return setup(4);
+
+					return setup(3);
+				}
+
+				return;
+			}	
+			case 4: {
+				// Review channel (if mode is review)
 				if (db.config.mode === "review") {
-					let reviewChannelEmbed = setupEmbed(string(locale, "CONFIG_NAME:REVIEW"), string(locale, "SETUP_REVIEW_CHANNEL_DESC"), string(locale, "SETUP_CHANNELS_INPUT"), "https://suggester.js.org/#/config/review", 5);
+					let reviewChannelEmbed = setupEmbed(
+						string(locale, "CONFIG_NAME:REVIEW"),
+						string(locale, "SETUP_REVIEW_CHANNEL_DESC"),
+						string(locale, "SETUP_CHANNELS_INPUT"),
+						"https://suggester.js.org/#/config/review",
+						5
+					);
+
 					await message.channel.send(reviewChannelEmbed);
+
 					let returnCollect = await awaitMessage(message);
-					if (returnCollect.content) {
-						let { content } = await message.channel.send((await handleChannelInput(locale, returnCollect.content, message.guild, "staff", "staff", "CFG_REVIEW_SET_SUCCESS")));
-						if (!content.startsWith(`<:${emoji.check}>`)) return setup(4);
+
+					if (returnCollect && returnCollect.content) {
+						let response = await handleChannelInput(
+							locale,
+							returnCollect.content,
+							message.guild,
+							"staff",
+							"staff",
+							"CFG_REVIEW_SET_SUCCESS"
+						);
+
+						await message.channel.send(response);
+
+						let updatedDB = await dbQuery("Server", { id: message.guild.id });
+
+						if (!updatedDB.config.channels.staff) return setup(4);
+
 						return setup(5);
-					} else return;
-				} else return setup(5);
+					}
+
+					return;
+				}
+
+				return setup(5);
+			}
+
 			case 5: {
 				//Denied channel
 				let deniedChannelEmbed = setupEmbed(string(locale, "CONFIG_NAME:DENIED"), string(locale, "SETUP_DENIED_CHANNEL_DESC"), `${string(locale, "SETUP_CHANNELS_INPUT")}\n${string(locale, "SETUP_SKIP_CHANNEL")}`, "https://suggester.js.org/#/config/denied", 6);
@@ -173,7 +223,7 @@ module.exports = {
 				if (returnCollect.content) {
 					if (returnCollect.content.toLowerCase() === "skip") return setup(6);
 					let { content } = await message.channel.send((await handleChannelInput(locale, returnCollect.content, message.guild, "denied", "denied", "CFG_DENIED_SET_SUCCESS")));
-					if (!content.startsWith(`<:${emoji.check}>`)) return setup(5);
+					if (!content.startsWith(emoji.check)) return setup(5);
 					return setup(6);
 				} else return;
 			}
@@ -185,7 +235,7 @@ module.exports = {
 				if (returnCollect.content) {
 					if (returnCollect.content.toLowerCase() === "skip") return setup(7);
 					let { content } = await message.channel.send((await handleChannelInput(locale, returnCollect.content, message.guild, "log", "log", "CFG_LOG_SET_SUCCESS")));
-					if (!content.startsWith(`<:${emoji.check}>`)) return setup(6);
+					if (!content.startsWith(emoji.check)) return setup(6);
 					return setup(7);
 				} else return;
 			}
@@ -216,7 +266,7 @@ module.exports = {
 					if (prefix.includes("suggestion")) {
 						if ((await confirmation(
 							message,
-							string(locale, "SETUP_PREFIX_INCLUDES_SUGGEST", { prefix: prefix, check: `<:${emoji.check}>`, x: `<:${emoji.x}>`}),
+							string(locale, "SETUP_PREFIX_INCLUDES_SUGGEST", { prefix: prefix, check: emoji.check, x: emoji.x}),
 							{
 								deleteAfterReaction: true
 							}
@@ -264,7 +314,7 @@ module.exports = {
 			if ((
 				await confirmation(
 					message,
-					string(locale, "SETUP_WARNING", { check: `<:${emoji.check}>`, x: `<:${emoji.x}>`}),
+					string(locale, "SETUP_WARNING", { check: emoji.check, x: emoji.x}),
 					{
 						denyMessage: string(locale, "SETUP_CANCELLED", {}, "error"),
 						confirmMessage: string(locale, "SETUP_BEGIN"),

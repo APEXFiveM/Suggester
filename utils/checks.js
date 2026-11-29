@@ -61,7 +61,7 @@ module.exports = {
 		if (channelPermissions.has("EMBED_LINKS") && !noEmbedOverride) {
 			returned = new Discord.MessageEmbed()
 				.setDescription(string(locale, "PERMISSIONS_MISSING_HEADER", { name: client.user.username, channel: `<#${channel.id}>` }))
-				.addField(string(locale, "MISSING_ELEMENTS_HEADER"), `${channelPermissions.has("USE_EXTERNAL_EMOJIS") ? `<:${emoji.x}>` : "❌"} ${missing.join(`\n${channelPermissions.has("USE_EXTERNAL_EMOJIS") ? `<:${emoji.x}>` : "❌"} `)}`)
+				.addField(string(locale, "MISSING_ELEMENTS_HEADER"), `${channelPermissions.has("USE_EXTERNAL_EMOJIS") ? emoji.x : "❌"} ${missing.join(`\n${channelPermissions.has("USE_EXTERNAL_EMOJIS") ? emoji.x : "❌"} `)}`)
 				.addField(string(locale, "HOW_TO_FIX_HEADER"), string(locale, "FIX_MISSING_PERMISSIONS_INFO", { name: client.user.username, channel: `<#${channel.id}>` }))
 				.setColor(client.colors.red);
 		} else returned = `${string(locale, "PERMISSIONS_MISSING_HEADER", { name: client.user.username, channel: `<#${channel.id}>` })}\n- ${missing.join("\n- ")}\n\n${string(locale, "FIX_MISSING_PERMISSIONS_INFO", { name: client.user.username, channel: `<#${channel.id}>` })}`;
